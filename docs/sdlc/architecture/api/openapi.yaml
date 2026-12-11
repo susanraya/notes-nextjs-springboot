@@ -2,6 +2,37 @@
 openapi: 3.1.0
 info:
   title: notes nextjs springboot
-  version: architecture-v0
+  version: architecture-v1
   description: Designed API from the approved architecture (not extracted from code).
-paths: {}
+paths:
+  /health:
+    get:
+      summary: Liveness/readiness check for the provisioned Spring Boot backend. Returns
+        service status. Not used by note features.
+      description: Liveness/readiness check for the provisioned Spring Boot backend.
+        Returns service status. Not used by note features.
+      operationId: get_health
+      parameters: []
+      responses:
+        '200':
+          description: 200 {"status":"UP"}
+components:
+  schemas:
+    note_client_model:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        body:
+          type: string
+        created_at:
+          type: string
+        updated_at:
+          type: string
+      required:
+      - id
+      - body
+      - created_at
+      - updated_at
